@@ -1,72 +1,114 @@
 {
   "version": 1,
   "fps": 24,
-  "width": 320,
-  "height": 576,
-  "duration_frames": 120,
+  "width": 432,
+  "height": 768,
+  "duration_frames": 216,
   "status": "demo",
   "audio": {
-    "mode": "none"
+    "mode": "none",
+    "effects": "procedural-foley"
   },
   "shots": [
     {
       "id": "S01",
       "start": 0,
-      "end": 36,
-      "camera": "wide",
-      "focus": "纸片角色、立式开关和关着的门",
-      "state_in": "开关未按；门后无光",
-      "state_out": "角色注意到开关",
+      "end": 54,
+      "camera": "entry",
+      "focus": "巡夜员走进旧走廊；立式开关、熄灭的顶灯与紧闭的门同框",
+      "state_in": "开关未触发；门和顶灯都暗",
+      "state_out": "角色停在开关旁，低头准备按",
       "beats": [
         {
+          "name": "step-a",
+          "frame": 13,
+          "effect": "左脚落地"
+        },
+        {
+          "name": "step-b",
+          "frame": 30,
+          "effect": "右脚落地"
+        },
+        {
+          "name": "stop",
+          "frame": 47
+        },
+        {
           "name": "notice",
-          "frame": 22
+          "frame": 51
         }
       ]
     },
     {
       "id": "S02",
-      "start": 36,
-      "end": 72,
+      "start": 54,
+      "end": 102,
       "camera": "contact",
-      "focus": "手、按键及其共享接触点",
-      "state_in": "手收在身体侧面；开关未按",
-      "state_out": "手已松开；开关锁定",
+      "focus": "手先到按键，再向内按；松手后键帽回弹，指示灯保留状态",
+      "state_in": "手在身侧；按键未压下",
+      "state_out": "手已离开；触发状态保留",
       "beats": [
         {
           "name": "reach",
-          "frame": 44
-        },
-        {
-          "name": "contact",
-          "frame": 58
-        },
-        {
-          "name": "press",
           "frame": 60
         },
         {
+          "name": "contact",
+          "frame": 78
+        },
+        {
+          "name": "press",
+          "frame": 82,
+          "effect": "机械点击"
+        },
+        {
           "name": "release",
-          "frame": 68
+          "frame": 92
         }
       ]
     },
     {
       "id": "S03",
-      "start": 72,
-      "end": 120,
+      "start": 102,
+      "end": 132,
+      "camera": "wait",
+      "focus": "角色抬头等顶灯，对上黑着的灯罩；把下一镜留给门缝",
+      "state_in": "指示灯已亮，房间没亮",
+      "state_out": "顶灯依然熄灭，角色听向门",
+      "beats": [
+        {
+          "name": "look-up",
+          "frame": 110
+        },
+        {
+          "name": "relay",
+          "frame": 125,
+          "effect": "远处继电器声"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "start": 132,
+      "end": 216,
       "camera": "reveal",
-      "focus": "门缝下的光与角色反应",
-      "state_in": "门关着；开关已触发",
-      "state_out": "光从门缝漏出；角色发现结果",
+      "focus": "视线跟到门；暖光先从门缝出现，再铺到地板和角色脸边",
+      "state_in": "紧闭的门只剩暗轮廓",
+      "state_out": "门未打开，门后的光照亮地板，角色退一步",
       "beats": [
         {
           "name": "reveal",
-          "frame": 72
+          "frame": 141,
+          "effect": "门后电流声"
         },
         {
           "name": "reaction",
-          "frame": 85
+          "frame": 156
+        },
+        {
+          "name": "backstep",
+          "frame": 169,
+          "effect": "鞋底轻擦"
         }
       ]
     }

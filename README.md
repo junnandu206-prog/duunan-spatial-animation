@@ -4,6 +4,8 @@
 
 ![示例：按下开关，门缝亮了](docs/demo.gif)
 
+[下载带声音的 MP4](https://raw.githubusercontent.com/junnandu206-prog/duunan-spatial-animation/main/docs/demo.mp4)
+
 ## 在现有项目里用
 
 1. 下载或克隆本仓库，把里面的 `.agents/skills/duunan-spatial-animation` 整个文件夹复制到你的项目根目录下的 `.agents/skills/`。不要只复制 `SKILL.md`，也要保留旁边的模板和脚本。
@@ -20,7 +22,7 @@
 
 ## 先看一个能跑的例子
 
-示例是一段 **5 秒、24 fps、竖屏的无声动画**，用透视投影画房间和二维角色，演示「伸手 → 接触 → 开关反馈 → 门缝亮起」。它不需要 API 密钥、npm、浏览器或用户素材。运行环境是 Python 3.10+，渲染 MP4 需 PATH 上可用的 FFmpeg（带 libx264）；查看验证信息可用 FFprobe。Windows 若没有 `python` 命令，可以换成 `py -3`；macOS/Linux 可用 `python3`。
+示例是 **9 秒、24 fps、9:16 的悬疑片段**：巡夜员走进走廊、按下开关，顶灯没亮，门缝却透出一道暖光。四个机位分别交代空间、手与按键的接触、等待反馈、结果；脚步、按键和门后的轻鸣都由代码生成，不使用外部录音。只需 Python 3.10+ 和 PATH 上的 FFmpeg（libx264、AAC），不需要 API 密钥、npm 或浏览器。Windows 可用 `py -3`，macOS/Linux 可用 `python3`。
 
 从仓库根目录运行：
 
@@ -29,13 +31,13 @@ python .agents/skills/duunan-spatial-animation/scripts/check_plan.py examples/do
 python examples/door-switch/render.py --output out/door-switch.mp4
 ```
 
-只试渲按按钮的区间（第 44 帧起，第 74 帧不含）：
+只试渲伸手、接触、按下、松开的关键区间（第 60 帧起，第 102 帧不含）：
 
 ```bash
-python examples/door-switch/render.py --range 44 74 --output out/contact.mp4
+python examples/door-switch/render.py --range 60 102 --output out/contact.mp4
 ```
 
-看 [示例镜头计划](examples/door-switch/plan.json) 里的 `reach`、`contact`、`press` 和 `reveal`：它们是用于检查动作的真帧号，不是由字数推算的字幕时间。这个无声示例**不演示**语音识别、混音或烧录字幕；正式项目怎么做，见下方流程。
+复查 [镜头计划](examples/door-switch/plan.json)：第 **78** 帧手到按键，第 **82** 帧键帽下沉并发声，第 **141** 帧开始出现门缝光。按键和手在接触时使用同一世界坐标；颜色和亮度由当前帧求值，回跳不会改变结果。用 `--mute` 可以验证画面单独能否讲清故事。这个示例没有旁白，不演示语音识别或字幕对齐。
 
 运行 `python -m unittest discover -s tests` 可以检查时间轴拒绝非法区间、锁定旁白要求真实时点，以及随机跳帧不会改变画面。
 
@@ -51,4 +53,4 @@ python examples/door-switch/render.py --range 44 74 --output out/contact.mp4
 
 ## 关于此公开版
 
-源文件不含内部工程、角色资产、音色、影视素材、凭据或本机路径。示例由随仓库的原创程序生成。正式公开前由维护者确认仓库许可证和素材分发范围；本地稿没有预替权利人作许可决定。
+源文件不含内部工程、私人角色资产、音色、外部影视素材或凭据。示例的画面与声音由随仓库的原创程序生成。

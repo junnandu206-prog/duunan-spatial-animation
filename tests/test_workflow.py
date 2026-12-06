@@ -17,14 +17,14 @@ class WorkflowTest(unittest.TestCase):
         self.plan = load_plan(DEMO / "plan.json")
 
     def test_reject_gap_and_overlap(self):
-        for invalid in (35, 37):
+        for invalid in (53, 55):
             plan = copy.deepcopy(self.plan)
             plan["shots"][1]["start"] = invalid
             with self.assertRaisesRegex(ValueError, "gap or overlap"):
                 check_plan(plan)
 
     def test_reject_cue_on_excluded_end_frame(self):
-        self.plan["shots"][1]["beats"][-1]["frame"] = 72
+        self.plan["shots"][1]["beats"][-1]["frame"] = 102
         with self.assertRaisesRegex(ValueError, "outside"):
             check_plan(self.plan)
 
@@ -35,12 +35,27 @@ class WorkflowTest(unittest.TestCase):
             check_plan(self.plan)
 
     def test_random_seek_and_state_changes(self):
-        contact = demo.draw_frame(58, self.plan).ppm()
-        demo.draw_frame(112, self.plan)
+        contact = demo.draw_frame(78, self.plan).ppm()
+        demo.draw_frame(188, self.plan)
         demo.draw_frame(0, self.plan)
-        self.assertEqual(contact, demo.draw_frame(58, self.plan).ppm())
-        self.assertNotEqual(contact, demo.draw_frame(60, self.plan).ppm())
-        self.assertNotEqual(demo.draw_frame(71, self.plan).ppm(), demo.draw_frame(72, self.plan).ppm())
+        self.assertEqual(contact, demo.draw_frame(78, self.plan).ppm())
+        self.assertNotEqual(contact, demo.draw_frame(82, self.plan).ppm())
+
+    def test_press_and_reveal_are_ordered(self):
+        at_contact = demo.state_at(78, self.plan)
+        pressing = demo.state_at(82, self.plan)
+        self.assertEqual(at_contact[2], demo.SWITCH)
+        self.assertEqual(pressing[3], 1)
+        self.assertGreater(pressing[2][2], at_contact[2][2])
+        self.assertEqual(demo.state_at(140, self.plan)[4], 0)
+        self.assertGreater(demo.state_at(150, self.plan)[4], 0)
+
+    def test_sound_slice_matches_full_render(self):
+        parent = demo.sound_pcm(75, 89, self.plan)
+        clip = demo.sound_pcm(81, 85, self.plan)
+        bytes_per_frame = 2 * demo.SAMPLE_RATE // self.plan["fps"]
+        self.assertEqual(clip, parent[6*bytes_per_frame:10*bytes_per_frame])
+        self.assertNotEqual(clip[:bytes_per_frame], clip[2*bytes_per_frame:3*bytes_per_frame])
 
 
 if __name__ == "__main__":
