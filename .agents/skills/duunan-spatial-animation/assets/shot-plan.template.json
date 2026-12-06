@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "fps": 24,
+  "width": 320,
+  "height": 576,
+  "duration_frames": 48,
+  "status": "draft",
+  "audio": {
+    "mode": "voiced",
+    "timing_source": "pending"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 48,
+      "camera": "广角；必要时短推",
+      "focus": "角色与实际道具",
+      "state_in": "填写本镜开头物件状态",
+      "state_out": "填写本镜结尾物件状态",
+      "beats": [
+        {
+          "name": "first-action",
+          "frame": 18,
+          "spoken_anchor": "替换为实际词或语气重音",
+          "effect": "填写需要的音效，可省略"
+        }
+      ]
+    }
+  ]
+}

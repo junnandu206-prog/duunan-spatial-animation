@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "fps": 24,
+  "width": 320,
+  "height": 576,
+  "duration_frames": 120,
+  "status": "demo",
+  "audio": {
+    "mode": "none"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 36,
+      "camera": "wide",
+      "focus": "纸片角色、立式开关和关着的门",
+      "state_in": "开关未按；门后无光",
+      "state_out": "角色注意到开关",
+      "beats": [
+        {
+          "name": "notice",
+          "frame": 22
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start": 36,
+      "end": 72,
+      "camera": "contact",
+      "focus": "手、按键及其共享接触点",
+      "state_in": "手收在身体侧面；开关未按",
+      "state_out": "手已松开；开关锁定",
+      "beats": [
+        {
+          "name": "reach",
+          "frame": 44
+        },
+        {
+          "name": "contact",
+          "frame": 58
+        },
+        {
+          "name": "press",
+          "frame": 60
+        },
+        {
+          "name": "release",
+          "frame": 68
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start": 72,
+      "end": 120,
+      "camera": "reveal",
+      "focus": "门缝下的光与角色反应",
+      "state_in": "门关着；开关已触发",
+      "state_out": "光从门缝漏出；角色发现结果",
+      "beats": [
+        {
+          "name": "reveal",
+          "frame": 72
+        },
+        {
+          "name": "reaction",
+          "frame": 85
+        }
+      ]
+    }
+  ]
+}

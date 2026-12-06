@@ -1,0 +1,4 @@
+interface:
+  display_name: "Duunan 空间叙事动画"
+  short_description: "将故事旁白转为二维角色与三维布景结合的可逐帧验收代码动画"
+  default_prompt: "用 $duunan-spatial-animation 把这段故事拆成动作和镜头，先给我口播稿与镜头表。"
